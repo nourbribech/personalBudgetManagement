@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+
+<BorderPane xmlns="http://javafx.com/javafx/11.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.gestion.controllers.ViewReportsController"
+            style="-fx-background-color: #f8f9fa;">
+
+    <!-- HEADER -->
+    <top>
+        <VBox spacing="10" style="-fx-padding: 15;">
+            <Label text="Financial Reports" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+            <HBox spacing="20">
+                <Label text="Total Income:"/>
+                <Label fx:id="totalIncomeLabel"/>
+                <Label text="Total Expenses:"/>
+                <Label fx:id="totalExpensesLabel"/>
+                <Label text="Balance:"/>
+                <Label fx:id="balanceLabel"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- CHARTS -->
+    <center>
+        <TabPane>
+            <Tab text="Category Breakdown">
+                <PieChart fx:id="categoryPieChart" prefHeight="300" prefWidth="500"/>
+            </Tab>
+            <Tab text="Monthly Trends">
+                <LineChart fx:id="monthlyLineChart" prefHeight="300" prefWidth="500">
+                    <xAxis>
+                        <CategoryAxis label="Month"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis label="Amount"/>
+                    </yAxis>
+                </LineChart>
+            </Tab>
+        </TabPane>
+    </center>
+
+    <!-- BOTTOM BUTTONS -->
+    <bottom>
+        <HBox spacing="10" style="-fx-padding: 15; -fx-alignment: center-right;">
+            <Button text="Export CSV" fx:id="exportButton"/>
+            <Button text="Close" onAction="#handleClose"/>
+        </HBox>
+    </bottom>
+</BorderPane>

@@ -15,10 +15,16 @@ public class Transaction {
     private  Category category;
     private  ArrayList<String> tags;
     private  String notes;
+    private String toAccountId;
+    private BigDecimal transferFees;
+    private boolean isTransfer;
+
 
     public Transaction(String transactionId, String accountId, LocalDateTime date,
                           BigDecimal amount, String description, TransactionStatus status,
-                          Category category, ArrayList tags, String notes) {
+                          Category category, ArrayList tags, String notes,boolean isTransfer,
+                       String toAccountId,
+                       BigDecimal transferFees) {
         this.transactionId = transactionId;
         this.accountId = accountId;
         this.date = date;
@@ -28,6 +34,9 @@ public class Transaction {
         this.category =category;
         this.tags = new ArrayList<>();
         this.notes = notes;
+        this.isTransfer = isTransfer;
+        this.toAccountId = toAccountId;
+        this.transferFees = transferFees;
     }
     public String getTransactionId() {
         return transactionId;
@@ -63,6 +72,13 @@ public class Transaction {
 
     public String getNotes() {
         return notes;
+    }
+    public boolean isTransfer() { return isTransfer; }
+    public String getToAccountId() { return toAccountId; }
+    public BigDecimal getTransferFees() { return transferFees; }
+    public String getType() {
+        if (isTransfer) return "Transfert";
+        return amount.compareTo(BigDecimal.ZERO) < 0 ? "Dépense" : "Revenu";
     }
 
     // Setters
@@ -101,5 +117,7 @@ public class Transaction {
     public void setNotes(String notes) {
         this.notes = notes;}
 
-
+    public void setTransfer(boolean transfer) { isTransfer = transfer; }
+    public void setToAccountId(String toAccountId) { this.toAccountId = toAccountId; }
+    public void setTransferFees(BigDecimal transferFees) { this.transferFees = transferFees; }
     }

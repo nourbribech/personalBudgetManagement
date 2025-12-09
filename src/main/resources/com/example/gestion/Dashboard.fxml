@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21.0.6"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.gestion.controllers.DashboardController"
+      spacing="15"
+      style="-fx-padding: 20; -fx-background-color: #f8f9fa;">
+
+    <Label text="Personal Budget Dashboard"
+           style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+    <HBox spacing="10">
+        <Button fx:id="accountsBtn" text="Accounts" prefWidth="120" onAction="#handleAccounts"/>
+        <Button fx:id="budgetsBtn" text="Budgets" prefWidth="120" onAction="#handleBudgets"/>
+        <Button fx:id="transactionsBtn" text="Transactions" prefWidth="120" onAction="#handleTransactions"/>
+        <Button fx:id="reportsBtn" text="Reports" prefWidth="120" onAction="#handleReports"/>
+    </HBox>
+
+    <HBox spacing="20">
+        <VBox spacing="5">
+            <Label text="Total Income:"/>
+            <Label fx:id="totalIncomeLabel" text="0"/>
+        </VBox>
+        <VBox spacing="5">
+            <Label text="Total Expenses:"/>
+            <Label fx:id="totalExpensesLabel" text="0"/>
+        </VBox>
+        <VBox spacing="5">
+            <Label text="Balance:"/>
+            <Label fx:id="balanceLabel" text="0"/>
+        </VBox>
+    </HBox>
+
+    <VBox spacing="10">
+        <Label text="Expenses by Category" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+        <BarChart fx:id="expensesChart" prefHeight="300" prefWidth="600">
+            <xAxis>
+                <CategoryAxis label="Categories"/>
+            </xAxis>
+            <yAxis>
+                <NumberAxis label="Amount"/>
+            </yAxis>
+        </BarChart>
+    </VBox>
+
+</VBox>

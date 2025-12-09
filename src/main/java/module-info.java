@@ -10,7 +10,10 @@ module com.example.gestion {
     requires org.kordamp.bootstrapfx.core;
     requires javafx.graphics;
 
+    requires java.sql;
     opens com.example.gestion to javafx.fxml;
+    opens com.example.gestion.controllers to javafx.fxml;
+
     exports com.example.gestion;
 
 }

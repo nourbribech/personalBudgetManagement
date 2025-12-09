@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.gestion.controllers.LoginController"
+      spacing="15"
+      alignment="CENTER"
+      style="-fx-padding: 30; -fx-background-color: #f8f9fa;">
+
+    <Label text="Connexion"
+           style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #47b14f;" />
+
+    <TextField fx:id="usernameField" promptText="Nom d'utilisateur" prefWidth="250"/>
+    <PasswordField fx:id="passwordField" promptText="Mot de passe" prefWidth="250"/>
+
+    <HBox spacing="10">
+        <Button text="Se connecter" fx:id="loginButton"
+                style="-fx-background-color: #47b14f; -fx-text-fill: white; -fx-padding: 10 20;"/>
+        <Button text="Annuler" fx:id="cancelButton"
+                style="-fx-background-color: #6c757d; -fx-text-fill: white; -fx-padding: 10 20;"/>
+    </HBox>
+
+    <Label fx:id="errorLabel" textFill="red" style="-fx-font-size: 12px;"/>
+
+</VBox>

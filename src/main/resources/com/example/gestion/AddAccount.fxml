@@ -7,7 +7,9 @@
 
 <BorderPane xmlns="http://javafx.com/javafx/11.0.1"
             xmlns:fx="http://javafx.com/fxml/1"
-            style="-fx-background-color: #f8f9fa;">
+            style="-fx-background-color: #f8f9fa;"
+            fx:controller="com.example.gestion.controllers.AddAccountController"
+>
 
     <top>
         <VBox spacing="10" style="-fx-padding: 20;">

@@ -17,7 +17,7 @@ public class Budget {
     private  BudgetStatus status;
     private  ArrayList<String> linkedAccountIds;
     private  BudgetRules rules;
-    private Budget(String budgetId,String name,
+    public Budget(String budgetId,String name,
      String description,
      BudgetPeriod period,
     LocalDate startDate,

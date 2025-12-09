@@ -7,7 +7,8 @@
 
 <BorderPane xmlns="http://javafx.com/javafx/11.0.1"
             xmlns:fx="http://javafx.com/fxml/1"
-            style="-fx-background-color: #f8f9fa;">
+            style="-fx-background-color: #f8f9fa;"
+            fx:controller="com.example.gestion.controllers.ViewAccountsController">
 
     <top>
         <VBox spacing="10" style="-fx-padding: 20;">
@@ -35,8 +36,12 @@
         <HBox spacing="15" style="-fx-padding: 20; -fx-alignment: center-right;">
             <Button text="Fermer"
                     style="-fx-background-color: #6c757d; -fx-text-fill: white; -fx-background-radius: 5; -fx-padding: 10 20;" />
-            <Button text="Ajouter un compte"
-                    style="-fx-background-color: #47b14f; -fx-text-fill: white; -fx-background-radius: 5; -fx-padding: 10 20; -fx-font-weight: bold;" />
+            <Button fx:id="addAccountButton"
+                    text="Ajouter un compte"
+
+                    style="-fx-background-color: #47b14f; -fx-text-fill: white;
+                    -fx-background-radius: 5; -fx-padding: 10 20; -fx-font-weight: bold;" />
+
         </HBox>
     </bottom>
 

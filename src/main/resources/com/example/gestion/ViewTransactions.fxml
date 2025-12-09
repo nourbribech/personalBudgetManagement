@@ -5,7 +5,8 @@
 
 <BorderPane xmlns="http://javafx.com/javafx/11.0.1"
             xmlns:fx="http://javafx.com/fxml/1"
-            style="-fx-background-color: #f8f9fa;">
+            style="-fx-background-color: #f8f9fa;"
+            fx:controller="com.example.gestion.controllers.ViewTransactionsController">
 
     <!-- HEADER -->
     <top>
@@ -23,8 +24,8 @@
 
             <HBox spacing="15" style="-fx-alignment:CENTER_LEFT;">
                 <VBox spacing="5">
-                        <Label text="Type" style="-fx-text-fill: #333;" />
-                        <ComboBox fx:id="typeFilterCombo" prefWidth="150"/>
+                    <Label text="Type" style="-fx-text-fill: #333;" />
+                    <ComboBox fx:id="typeFilterCombo" prefWidth="150"/>
                 </VBox>
 
                 <VBox spacing="5">
@@ -56,11 +57,11 @@
                        prefHeight="380"
                        style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 5;">
                 <columns>
-                    <TableColumn text="Date" prefWidth="110"/>
-                    <TableColumn text="Description" prefWidth="200"/>
-                    <TableColumn text="Catégorie" prefWidth="140"/>
-                    <TableColumn text="Type" prefWidth="100"/>
-                    <TableColumn text="Montant" prefWidth="120"/>
+                    <TableColumn fx:id="dateColumn" text="Date" prefWidth="110"/>
+                    <TableColumn fx:id="descColumn" text="Description" prefWidth="200"/>
+                    <TableColumn fx:id="categoryColumn" text="Catégorie" prefWidth="140"/>
+                    <TableColumn fx:id="typeColumn" text="Type" prefWidth="100"/>
+                    <TableColumn fx:id="amountColumn" text="Montant" prefWidth="120"/>
                 </columns>
             </TableView>
 

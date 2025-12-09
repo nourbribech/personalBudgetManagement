@@ -6,19 +6,20 @@ import com.example.gestion.budgetisation.Budget;
 
 
 import java.time.LocalDateTime;
-public abstract class User {
-    private  String userId;
+public  class User {
+    private  int userId;
     private  String username;
-    private  String email;
+    private  String password;
+
     private  LocalDateTime registrationDate;
     private UserRole role;
     private List<Account> accounts;
     private List<Budget> budgets;
-    public void User(String userId, String username, String email,UserRole role)
+    public  User(int userId, String username,String password,UserRole role)
     {
         this.userId=userId;
         this.username=username;
-        this.email=email;
+        this.password=password;
         this.registrationDate=LocalDateTime.now();
         this.role=role;
         this.accounts = new ArrayList<>();
@@ -27,9 +28,8 @@ public abstract class User {
 
 
     //getters
-    public String getUserId() { return userId; }
+    public int getUserId() { return userId; }
     public String getUsername() { return username; }
-    public String getEmail() { return email; }
     public LocalDateTime getRegistrationDate() { return registrationDate; }
 
     public UserRole getRole() {
@@ -54,9 +54,8 @@ public abstract class User {
     }
 
     //setters
-    public void setUserId(String userId) { this.userId=userId; }
+    public void setUserId(int userId) { this.userId=userId; }
     public void setUsername(String username) { this.username=username; }
-    public void setEmail(String email) { this.email=email; }
 
     public void setRole(UserRole role) {
         this.role = role;
