@@ -15,4 +15,7 @@ public enum AccountType {
 
     public String getDisplayName() { return displayName; }
     public String getCode() { return code; }
+
+    @Override
+    public String toString() { return displayName; }
 }

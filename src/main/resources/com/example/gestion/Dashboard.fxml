@@ -3,47 +3,92 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox xmlns="http://javafx.com/javafx/21.0.6"
-      xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.example.gestion.controllers.DashboardController"
-      spacing="15"
-      style="-fx-padding: 20; -fx-background-color: #f8f9fa;">
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.gestion.controllers.DashboardController"
+            prefWidth="1050" prefHeight="760">
 
-    <Label text="Personal Budget Dashboard"
-           style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+    <top>
+        <HBox styleClass="header" alignment="CENTER_LEFT" spacing="10">
+            <VBox spacing="2">
+                <Label text="Tableau de bord" styleClass="title"/>
+                <Label fx:id="welcomeLabel" styleClass="subtitle"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="usersBtn" text="Utilisateurs" styleClass="btn-light" onAction="#handleUsers"/>
+            <Button text="Mot de passe" styleClass="btn-light" onAction="#handleChangePassword"/>
+            <Button text="Déconnexion" styleClass="btn-secondary" onAction="#handleLogout"/>
+        </HBox>
+    </top>
 
-    <HBox spacing="10">
-        <Button fx:id="accountsBtn" text="Accounts" prefWidth="120" onAction="#handleAccounts"/>
-        <Button fx:id="budgetsBtn" text="Budgets" prefWidth="120" onAction="#handleBudgets"/>
-        <Button fx:id="transactionsBtn" text="Transactions" prefWidth="120" onAction="#handleTransactions"/>
-        <Button fx:id="reportsBtn" text="Reports" prefWidth="120" onAction="#handleReports"/>
-    </HBox>
+    <center>
+        <ScrollPane fitToWidth="true">
+            <VBox spacing="16" style="-fx-padding: 4 20 20 20;">
 
-    <HBox spacing="20">
-        <VBox spacing="5">
-            <Label text="Total Income:"/>
-            <Label fx:id="totalIncomeLabel" text="0"/>
-        </VBox>
-        <VBox spacing="5">
-            <Label text="Total Expenses:"/>
-            <Label fx:id="totalExpensesLabel" text="0"/>
-        </VBox>
-        <VBox spacing="5">
-            <Label text="Balance:"/>
-            <Label fx:id="balanceLabel" text="0"/>
-        </VBox>
-    </HBox>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Button text="Comptes" styleClass="nav-button" onAction="#handleAccounts"/>
+                    <Button text="Transactions" styleClass="nav-button" onAction="#handleTransactions"/>
+                    <Button text="Budgets" styleClass="nav-button" onAction="#handleBudgets"/>
+                    <Button text="Rapports" styleClass="nav-button" onAction="#handleReports"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Actualiser" styleClass="btn-light" onAction="#handleRefresh"/>
+                    <Button text="+ Nouvelle transaction" styleClass="btn-primary" onAction="#handleAddTransaction"/>
+                </HBox>
 
-    <VBox spacing="10">
-        <Label text="Expenses by Category" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
-        <BarChart fx:id="expensesChart" prefHeight="300" prefWidth="600">
-            <xAxis>
-                <CategoryAxis label="Categories"/>
-            </xAxis>
-            <yAxis>
-                <NumberAxis label="Amount"/>
-            </yAxis>
-        </BarChart>
-    </VBox>
+                <HBox spacing="14">
+                    <VBox styleClass="card" spacing="4" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                        <Label text="Solde total (comptes actifs)" styleClass="kpi-title"/>
+                        <Label fx:id="balanceLabel" styleClass="kpi-value" wrapText="true"/>
+                        <Label fx:id="accountsCountLabel" styleClass="hint"/>
+                    </VBox>
+                    <VBox styleClass="card" spacing="4" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                        <Label text="Revenus du mois" styleClass="kpi-title"/>
+                        <Label fx:id="totalIncomeLabel" styleClass="kpi-value,positive" wrapText="true"/>
+                    </VBox>
+                    <VBox styleClass="card" spacing="4" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                        <Label text="Dépenses du mois" styleClass="kpi-title"/>
+                        <Label fx:id="totalExpensesLabel" styleClass="kpi-value,negative" wrapText="true"/>
+                    </VBox>
+                    <VBox styleClass="card" spacing="4" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                        <Label text="Solde du mois" styleClass="kpi-title"/>
+                        <Label fx:id="netLabel" styleClass="kpi-value" wrapText="true"/>
+                    </VBox>
+                </HBox>
 
-</VBox>
+                <HBox spacing="14">
+                    <VBox styleClass="card" spacing="8" HBox.hgrow="ALWAYS">
+                        <Label text="Dépenses par catégorie — mois en cours" styleClass="section-title"/>
+                        <BarChart fx:id="expensesChart" prefHeight="280" legendVisible="false" animated="false">
+                            <xAxis>
+                                <CategoryAxis/>
+                            </xAxis>
+                            <yAxis>
+                                <NumberAxis label="Montant"/>
+                            </yAxis>
+                        </BarChart>
+                    </VBox>
+                    <VBox styleClass="card" spacing="8" prefWidth="320" minWidth="280">
+                        <Label text="Budgets en cours" styleClass="section-title"/>
+                        <ListView fx:id="budgetAlertsList" prefHeight="280"/>
+                    </VBox>
+                </HBox>
+
+                <VBox styleClass="card" spacing="8">
+                    <Label text="Transactions récentes" styleClass="section-title"/>
+                    <TableView fx:id="recentTable" prefHeight="250">
+                        <columnResizePolicy>
+                            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                        </columnResizePolicy>
+                        <columns>
+                            <TableColumn fx:id="recentDateCol" text="Date"/>
+                            <TableColumn fx:id="recentDescCol" text="Description"/>
+                            <TableColumn fx:id="recentCategoryCol" text="Catégorie"/>
+                            <TableColumn fx:id="recentAccountCol" text="Compte"/>
+                            <TableColumn fx:id="recentAmountCol" text="Montant"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

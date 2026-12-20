@@ -1,126 +1,80 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
-<?import javafx.geometry.Insets?>
 
-<BorderPane xmlns="http://javafx.com/javafx/11.0.1"
+<BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
-            style="-fx-background-color: #f8f9fa;"
             fx:controller="com.example.gestion.controllers.AddAccountController"
->
+            prefWidth="460" prefHeight="640">
 
     <top>
-        <VBox spacing="10" style="-fx-padding: 20;">
-            <Label text="Ajouter un compte"
-                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #47b14f;" />
-            <Label text="Créez un nouveau compte courant ou épargne"
-                   style="-fx-text-fill: #666; -fx-font-size: 14px;" />
+        <VBox styleClass="header">
+            <Label fx:id="titleLabel" text="Ajouter un compte" styleClass="title"/>
+            <Label fx:id="subtitleLabel" text="Créez un nouveau compte courant ou épargne" styleClass="subtitle"/>
         </VBox>
     </top>
 
     <center>
-        <ScrollPane fitToWidth="true" style="-fx-background: transparent; -fx-border-color: transparent;">
-            <VBox spacing="20" style="-fx-padding: 20;">
-
-                <!-- Account Type -->
-                <VBox spacing="8">
-                    <Label text="Type de compte *"
-                           style="-fx-font-weight: bold; -fx-text-fill: #333; -fx-font-size: 14px;" />
-                    <ComboBox fx:id="accountTypeCombo"
-                              style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 5; -fx-background-radius: 5;"
-                              prefWidth="300" />
+        <ScrollPane fitToWidth="true">
+            <VBox styleClass="form">
+                <VBox spacing="6">
+                    <Label text="Type de compte *" styleClass="field-label"/>
+                    <ComboBox fx:id="accountTypeCombo" maxWidth="Infinity"/>
                 </VBox>
-
-                <!-- Account Name -->
-                <VBox spacing="8">
-                    <Label text="Nom du compte *"
-                           style="-fx-font-weight: bold; -fx-text-fill: #333; -fx-font-size: 14px;" />
-                    <TextField fx:id="accountNameField"
-                               style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 5; -fx-background-radius: 5;"
-                               promptText="Nom du compte..."
-                               prefWidth="300" />
+                <VBox spacing="6">
+                    <Label text="Nom du compte *" styleClass="field-label"/>
+                    <TextField fx:id="accountNameField" promptText="Ex : Compte principal"/>
                 </VBox>
-
-                <!-- Initial Balance -->
-                <VBox spacing="8">
-                    <Label text="Solde initial *"
-                           style="-fx-font-weight: bold; -fx-text-fill: #333; -fx-font-size: 14px;" />
-                    <TextField fx:id="initialBalanceField"
-                               style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 5; -fx-background-radius: 5;"
-                               promptText="0.00"
-                               prefWidth="300" />
-                </VBox>
-
-                <!-- Currency -->
-                <VBox spacing="8">
-                    <Label text="Devise *"
-                           style="-fx-font-weight: bold; -fx-text-fill: #333; -fx-font-size: 14px;" />
-                    <ComboBox fx:id="currencyCombo"
-                              style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 5; -fx-background-radius: 5;"
-                              prefWidth="300" />
-                </VBox>
-
-                <!-- Current Account Specific -->
-                <VBox fx:id="currentAccountSection" spacing="15" visible="false">
-                    <Label text="Options Compte Courant"
-                           style="-fx-font-weight: bold; -fx-text-fill: #47b14f; -fx-font-size: 16px;" />
-
-                    <VBox spacing="8">
-                        <Label text="Découvert autorisé"
-                               style="-fx-font-weight: bold; -fx-text-fill: #333; -fx-font-size: 14px;" />
-                        <TextField fx:id="overdraftField"
-                                   style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 5; -fx-background-radius: 5;"
-                                   promptText="0.00"
-                                   prefWidth="300" />
+                <HBox spacing="12">
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Solde initial *" styleClass="field-label"/>
+                        <TextField fx:id="initialBalanceField" promptText="0.00"/>
                     </VBox>
+                    <VBox spacing="6">
+                        <Label text="Devise *" styleClass="field-label"/>
+                        <ComboBox fx:id="currencyCombo" prefWidth="120"/>
+                    </VBox>
+                </HBox>
 
-                    <VBox spacing="8">
-                        <Label text="Frais mensuels"
-                               style="-fx-font-weight: bold; -fx-text-fill: #333; -fx-font-size: 14px;" />
-                        <TextField fx:id="monthlyFeeField"
-                                   style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 5; -fx-background-radius: 5;"
-                                   promptText="0.00"
-                                   prefWidth="300" />
+                <VBox fx:id="currentAccountSection" spacing="12">
+                    <Separator/>
+                    <Label text="Options du compte courant" styleClass="section-title"/>
+                    <VBox spacing="6">
+                        <Label text="Découvert autorisé" styleClass="field-label"/>
+                        <TextField fx:id="overdraftField" promptText="0.00"/>
+                        <Label text="Montant maximum en dessous de zéro." styleClass="hint"/>
+                    </VBox>
+                    <VBox spacing="6">
+                        <Label text="Frais mensuels" styleClass="field-label"/>
+                        <TextField fx:id="monthlyFeeField" promptText="0.00"/>
                     </VBox>
                 </VBox>
 
-                <!-- Savings Account Specific -->
-                <VBox fx:id="savingsAccountSection" spacing="15" visible="false">
-                    <Label text="Options Compte Épargne"
-                           style="-fx-font-weight: bold; -fx-text-fill: #47b14f; -fx-font-size: 16px;" />
-
-                    <VBox spacing="8">
-                        <Label text="Taux d'intérêt (%)"
-                               style="-fx-font-weight: bold; -fx-text-fill: #333; -fx-font-size: 14px;" />
-                        <TextField fx:id="interestRateField"
-                                   style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 5; -fx-background-radius: 5;"
-                                   promptText="0.0"
-                                   prefWidth="300" />
+                <VBox fx:id="savingsAccountSection" spacing="12">
+                    <Separator/>
+                    <Label text="Options du compte épargne" styleClass="section-title"/>
+                    <VBox spacing="6">
+                        <Label text="Taux d'intérêt annuel (%)" styleClass="field-label"/>
+                        <TextField fx:id="interestRateField" promptText="Ex : 2.5"/>
                     </VBox>
-
-                    <VBox spacing="8">
-                        <Label text="Solde minimum"
-                               style="-fx-font-weight: bold; -fx-text-fill: #333; -fx-font-size: 14px;" />
-                        <TextField fx:id="minimumBalanceField"
-                                   style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 5; -fx-background-radius: 5;"
-                                   promptText="0.00"
-                                   prefWidth="300" />
+                    <VBox spacing="6">
+                        <Label text="Solde minimum" styleClass="field-label"/>
+                        <TextField fx:id="minimumBalanceField" promptText="0.00"/>
+                    </VBox>
+                    <VBox spacing="6">
+                        <Label text="Retraits maximum par mois" styleClass="field-label"/>
+                        <TextField fx:id="withdrawalLimitField" promptText="0 = illimité"/>
                     </VBox>
                 </VBox>
-
             </VBox>
         </ScrollPane>
     </center>
 
     <bottom>
-        <HBox spacing="15" style="-fx-padding: 20; -fx-alignment: CENTER_RIGHT;">
-            <Button text="Annuler"
-                    style="-fx-background-color: #6c757d; -fx-text-fill: white; -fx-background-radius: 5; -fx-padding: 10 20;" />
-            <Button text="Ajouter le compte"
-                    style="-fx-background-color: #47b14f; -fx-text-fill: white; -fx-background-radius: 5; -fx-padding: 10 20; -fx-font-weight: bold;" />
+        <HBox styleClass="footer">
+            <Button text="Annuler" styleClass="btn-secondary" cancelButton="true" onAction="#handleCancel"/>
+            <Button fx:id="saveButton" text="Ajouter le compte" styleClass="btn-primary" defaultButton="true"
+                    onAction="#handleAddAccount"/>
         </HBox>
     </bottom>
-
 </BorderPane>

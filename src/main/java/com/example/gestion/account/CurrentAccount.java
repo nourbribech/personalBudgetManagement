@@ -1,61 +1,61 @@
 package com.example.gestion.account;
-import com.example.gestion.transaction.Transaction;
 
 import java.math.BigDecimal;
 import java.util.Currency;
+
 public final class CurrentAccount extends Account {
-    private  BigDecimal overdraftLimit; //how much you can withdraw after hitting 0
-    private  BigDecimal monthlyFee;
-    private  BigDecimal budgetAlertThreshold;
+    private BigDecimal overdraftLimit;
+    private BigDecimal monthlyFee;
+    private BigDecimal budgetAlertThreshold;
 
     public CurrentAccount(String accountId, String accountName,
                           Currency currency, BigDecimal balance,
                           BigDecimal overdraftLimit, BigDecimal monthlyFee,
-                          BigDecimal budgetAlertThreshold)
-    {
+                          BigDecimal budgetAlertThreshold) {
         super(accountId, accountName, AccountType.CURRENT, currency, balance);
-        this.overdraftLimit = overdraftLimit;
-        this.monthlyFee = monthlyFee;
-        this.budgetAlertThreshold = budgetAlertThreshold;
+        this.overdraftLimit = overdraftLimit != null ? overdraftLimit : BigDecimal.ZERO;
+        this.monthlyFee = monthlyFee != null ? monthlyFee : BigDecimal.ZERO;
+        this.budgetAlertThreshold = budgetAlertThreshold != null ? budgetAlertThreshold : BigDecimal.valueOf(100);
     }
+
+    public CurrentAccount(String accountId, String accountName,
+                          Currency currency, BigDecimal balance,
+                          BigDecimal overdraftLimit, BigDecimal monthlyFee) {
+        this(accountId, accountName, currency, balance, overdraftLimit, monthlyFee, BigDecimal.valueOf(100));
+    }
+
     public BigDecimal getOverdraftLimit() { return overdraftLimit; }
     public BigDecimal getMonthlyFee() { return monthlyFee; }
     public BigDecimal getBudgetAlertThreshold() { return budgetAlertThreshold; }
+
     public void setOverdraftLimit(BigDecimal overdraftLimit) {
-        this.overdraftLimit = overdraftLimit;
-    }
-    public void setMonthlyFee(BigDecimal monthlyFee) {
-        this.monthlyFee = monthlyFee;
-    }
-    public void setBudgetAlertThreshold(BigDecimal budgetAlertThreshold) {
-        this.budgetAlertThreshold = budgetAlertThreshold;
-    }
-    @Override
-    public boolean canWithdraw(BigDecimal amount) {
-        return getBalance().subtract(amount).compareTo(overdraftLimit.negate()) >= 0;
+        this.overdraftLimit = overdraftLimit != null ? overdraftLimit : BigDecimal.ZERO;
     }
 
-    /*@Override
-    public BigDecimal calculateMonthlyFees() {
-        return monthlyFee;
+    public void setMonthlyFee(BigDecimal monthlyFee) {
+        this.monthlyFee = monthlyFee != null ? monthlyFee : BigDecimal.ZERO;
+    }
+
+    public void setBudgetAlertThreshold(BigDecimal budgetAlertThreshold) {
+        this.budgetAlertThreshold = budgetAlertThreshold;
     }
 
     @Override
     public BigDecimal getAvailableBalance() {
         return getBalance().add(overdraftLimit);
-    }*/
-
-    // verification des budgets avant transaction
-    /*public boolean isWithinBudgetLimits(Transaction transaction) {
-        return getLinkedBudgets().stream()
-                .filter(budget -> budget.getCategory() == transaction.getCategory())
-                .allMatch(budget -> budget.isWithinLimit(transaction.getAmount()));
     }
-*/
 
+    @Override
+    public boolean canWithdraw(BigDecimal amount) {
+        if (amount == null || amount.signum() <= 0) {
+            return false;
+        }
+        return amount.compareTo(getAvailableBalance()) <= 0;
+    }
 
-    /*public boolean shouldTriggerBudgetAlert() {
-        return getBalance().compareTo(budgetAlertThreshold) < 0;
-    }*/
-
+    @Override
+    protected String withdrawalRefusalReason(BigDecimal amount) {
+        return String.format("Fonds insuffisants : disponible %,.2f %s (découvert inclus), demandé %,.2f.",
+                getAvailableBalance(), getCurrency().getCurrencyCode(), amount);
+    }
 }

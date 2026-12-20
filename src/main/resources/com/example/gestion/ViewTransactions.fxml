@@ -3,88 +3,80 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
 
-<BorderPane xmlns="http://javafx.com/javafx/11.0.1"
+<BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
-            style="-fx-background-color: #f8f9fa;"
-            fx:controller="com.example.gestion.controllers.ViewTransactionsController">
+            fx:controller="com.example.gestion.controllers.ViewTransactionsController"
+            prefWidth="1080" prefHeight="640">
 
-    <!-- HEADER -->
     <top>
-        <VBox spacing="5" style="-fx-padding: 20;">
-            <Label text="Historique des Transactions"
-                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #47b14f;" />
-            <Label text="Consultez, filtrez ou exportez vos transactions"
-                   style="-fx-text-fill: #666; -fx-font-size: 14px;" />
+        <VBox>
+            <VBox styleClass="header">
+                <Label fx:id="titleLabel" text="Historique des transactions" styleClass="title"/>
+                <Label text="Consultez, filtrez, supprimez ou exportez vos transactions" styleClass="subtitle"/>
+            </VBox>
+            <HBox styleClass="toolbar" alignment="BOTTOM_LEFT">
+                <VBox spacing="4">
+                    <Label text="Recherche" styleClass="field-label"/>
+                    <TextField fx:id="searchField" promptText="Description, notes, tags..." prefWidth="200"/>
+                </VBox>
+                <VBox spacing="4">
+                    <Label text="Compte" styleClass="field-label"/>
+                    <ComboBox fx:id="accountFilterCombo" prefWidth="160"/>
+                </VBox>
+                <VBox spacing="4">
+                    <Label text="Type" styleClass="field-label"/>
+                    <ComboBox fx:id="typeFilterCombo" prefWidth="110"/>
+                </VBox>
+                <VBox spacing="4">
+                    <Label text="Catégorie" styleClass="field-label"/>
+                    <ComboBox fx:id="categoryFilterCombo" prefWidth="140"/>
+                </VBox>
+                <VBox spacing="4">
+                    <Label text="Du" styleClass="field-label"/>
+                    <DatePicker fx:id="startDateFilter" prefWidth="125"/>
+                </VBox>
+                <VBox spacing="4">
+                    <Label text="Au" styleClass="field-label"/>
+                    <DatePicker fx:id="endDateFilter" prefWidth="125"/>
+                </VBox>
+                <Button text="Réinitialiser" styleClass="btn-light" onAction="#handleResetFilters"/>
+            </HBox>
         </VBox>
     </top>
 
-    <!-- FILTER BAR -->
     <center>
-        <VBox spacing="20" style="-fx-padding: 15;">
-
-            <HBox spacing="15" style="-fx-alignment:CENTER_LEFT;">
-                <VBox spacing="5">
-                    <Label text="Type" style="-fx-text-fill: #333;" />
-                    <ComboBox fx:id="typeFilterCombo" prefWidth="150"/>
-                </VBox>
-
-                <VBox spacing="5">
-                    <Label text="Catégorie" style="-fx-text-fill: #333;" />
-                    <ComboBox fx:id="categoryFilterCombo" prefWidth="150"/>
-                </VBox>
-
-                <VBox spacing="5">
-                    <Label text="Date début" style="-fx-text-fill: #333;" />
-                    <DatePicker fx:id="startDateFilter" prefWidth="140"/>
-                </VBox>
-
-                <VBox spacing="5">
-                    <Label text="Date fin" style="-fx-text-fill: #333;" />
-                    <DatePicker fx:id="endDateFilter" prefWidth="140"/>
-                </VBox>
-
-                <Button text="Filtrer"
-                        fx:id="applyFilterButton"
-                        style="-fx-background-color: #47b14f; -fx-text-fill: white; -fx-background-radius: 5; -fx-padding: 8 16;" />
-
-                <Button text="Réinitialiser"
-                        fx:id="resetFilterButton"
-                        style="-fx-background-color: #6c757d; -fx-text-fill: white; -fx-background-radius: 5; -fx-padding: 8 16;" />
-            </HBox>
-
-            <!-- TABLE -->
-            <TableView fx:id="transactionTable"
-                       prefHeight="380"
-                       style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 5;">
+        <VBox spacing="8">
+            <BorderPane.margin>
+                <Insets left="20" right="20"/>
+            </BorderPane.margin>
+            <TableView fx:id="transactionTable" VBox.vgrow="ALWAYS">
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
                 <columns>
-                    <TableColumn fx:id="dateColumn" text="Date" prefWidth="110"/>
+                    <TableColumn fx:id="dateColumn" text="Date" prefWidth="90"/>
                     <TableColumn fx:id="descColumn" text="Description" prefWidth="200"/>
-                    <TableColumn fx:id="categoryColumn" text="Catégorie" prefWidth="140"/>
-                    <TableColumn fx:id="typeColumn" text="Type" prefWidth="100"/>
-                    <TableColumn fx:id="amountColumn" text="Montant" prefWidth="120"/>
+                    <TableColumn fx:id="categoryColumn" text="Catégorie" prefWidth="110"/>
+                    <TableColumn fx:id="accountColumn" text="Compte" prefWidth="140"/>
+                    <TableColumn fx:id="typeColumn" text="Type" prefWidth="80"/>
+                    <TableColumn fx:id="amountColumn" text="Montant" prefWidth="110"/>
+                    <TableColumn fx:id="notesColumn" text="Tags / notes" prefWidth="200"/>
                 </columns>
             </TableView>
-
+            <Label fx:id="totalsLabel" styleClass="field-label"/>
         </VBox>
     </center>
 
-    <!-- BOTTOM BUTTONS -->
     <bottom>
-        <HBox spacing="15"
-              style="-fx-padding: 20; -fx-alignment: CENTER_RIGHT;">
-
-            <Button text="Exporter CSV"
-                    fx:id="exportButton"
-                    style="-fx-background-color: #17a2b8; -fx-text-fill: white; -fx-background-radius: 5; -fx-padding: 10 20;" />
-
-            <Button text="Supprimer"
-                    fx:id="deleteTransactionButton"
-                    style="-fx-background-color: #d9534f; -fx-text-fill: white; -fx-background-radius: 5; -fx-padding: 10 20;" />
-
-            <Button text="Fermer"
-                    fx:id="closeButton"
-                    style="-fx-background-color: #6c757d; -fx-text-fill: white; -fx-background-radius: 5; -fx-padding: 10 20;" />
+        <HBox styleClass="footer">
+            <Button fx:id="addTransactionButton" text="Ajouter une transaction" styleClass="btn-primary"
+                    onAction="#handleAddTransaction"/>
+            <Button fx:id="deleteTransactionButton" text="Supprimer" styleClass="btn-danger"
+                    onAction="#handleDeleteTransaction"/>
+            <Button text="Exporter CSV" styleClass="btn-light" onAction="#handleExport"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="closeButton" text="Fermer" styleClass="btn-secondary" cancelButton="true"
+                    onAction="#handleClose"/>
         </HBox>
     </bottom>
-
 </BorderPane>

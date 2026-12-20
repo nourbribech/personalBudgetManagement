@@ -1,60 +1,85 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.TabPane?>
-<?import javafx.scene.control.Tab?>
-<?import javafx.scene.chart.PieChart?>
-<?import javafx.scene.chart.LineChart?>
-<?import javafx.scene.chart.CategoryAxis?>
-<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
 
-<BorderPane xmlns="http://javafx.com/javafx/11.0.1"
+<BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.example.gestion.controllers.ViewReportsController"
-            style="-fx-background-color: #f8f9fa;">
+            prefWidth="980" prefHeight="680">
 
-    <!-- HEADER -->
     <top>
-        <VBox spacing="10" style="-fx-padding: 15;">
-            <Label text="Financial Reports" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
-            <HBox spacing="20">
-                <Label text="Total Income:"/>
-                <Label fx:id="totalIncomeLabel"/>
-                <Label text="Total Expenses:"/>
-                <Label fx:id="totalExpensesLabel"/>
-                <Label text="Balance:"/>
-                <Label fx:id="balanceLabel"/>
+        <VBox>
+            <HBox styleClass="header" alignment="CENTER_LEFT" spacing="10">
+                <VBox spacing="2">
+                    <Label text="Rapports financiers" styleClass="title"/>
+                    <Label text="Analyse de vos revenus et dépenses (transferts internes exclus)" styleClass="subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="Période :" styleClass="field-label"/>
+                <ComboBox fx:id="periodCombo" prefWidth="170"/>
+            </HBox>
+            <HBox spacing="14" style="-fx-padding: 0 20 10 20;">
+                <VBox styleClass="card" spacing="4" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                    <Label text="Revenus" styleClass="kpi-title"/>
+                    <Label fx:id="totalIncomeLabel" styleClass="kpi-value,positive" wrapText="true"/>
+                </VBox>
+                <VBox styleClass="card" spacing="4" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                    <Label text="Dépenses" styleClass="kpi-title"/>
+                    <Label fx:id="totalExpensesLabel" styleClass="kpi-value,negative" wrapText="true"/>
+                </VBox>
+                <VBox styleClass="card" spacing="4" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                    <Label text="Solde net" styleClass="kpi-title"/>
+                    <Label fx:id="balanceLabel" styleClass="kpi-value" wrapText="true"/>
+                </VBox>
+                <VBox styleClass="card" spacing="4" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                    <Label text="Taux d'épargne" styleClass="kpi-title"/>
+                    <Label fx:id="savingsRateLabel" styleClass="kpi-value"/>
+                </VBox>
             </HBox>
         </VBox>
     </top>
 
-    <!-- CHARTS -->
     <center>
-        <TabPane>
-            <Tab text="Category Breakdown">
-                <PieChart fx:id="categoryPieChart" prefHeight="300" prefWidth="500"/>
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+            <BorderPane.margin>
+                <Insets left="20" right="20"/>
+            </BorderPane.margin>
+            <Tab text="Dépenses par catégorie">
+                <HBox spacing="10" style="-fx-padding: 10;">
+                    <PieChart fx:id="categoryPieChart" HBox.hgrow="ALWAYS" labelsVisible="true" animated="false"/>
+                    <TableView fx:id="categoryTable" prefWidth="300">
+                        <columnResizePolicy>
+                            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                        </columnResizePolicy>
+                        <columns>
+                            <TableColumn fx:id="categoryNameCol" text="Catégorie"/>
+                            <TableColumn fx:id="categoryAmountCol" text="Montant"/>
+                            <TableColumn fx:id="categoryShareCol" text="Part" maxWidth="70"/>
+                        </columns>
+                    </TableView>
+                </HBox>
             </Tab>
-            <Tab text="Monthly Trends">
-                <LineChart fx:id="monthlyLineChart" prefHeight="300" prefWidth="500">
+            <Tab text="Évolution mensuelle">
+                <BarChart fx:id="monthlyChart" animated="false" style="-fx-padding: 10;">
                     <xAxis>
-                        <CategoryAxis label="Month"/>
+                        <CategoryAxis label="Mois"/>
                     </xAxis>
                     <yAxis>
-                        <NumberAxis label="Amount"/>
+                        <NumberAxis label="Montant"/>
                     </yAxis>
-                </LineChart>
+                </BarChart>
             </Tab>
         </TabPane>
     </center>
 
-    <!-- BOTTOM BUTTONS -->
     <bottom>
-        <HBox spacing="10" style="-fx-padding: 15; -fx-alignment: center-right;">
-            <Button text="Export CSV" fx:id="exportButton"/>
-            <Button text="Close" onAction="#handleClose"/>
+        <HBox styleClass="footer">
+            <Label fx:id="currencyHint" styleClass="hint"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Exporter CSV" fx:id="exportButton" styleClass="btn-light" onAction="#handleExport"/>
+            <Button text="Fermer" styleClass="btn-secondary" cancelButton="true" onAction="#handleClose"/>
         </HBox>
     </bottom>
 </BorderPane>

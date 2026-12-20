@@ -1,28 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.geometry.Insets?>
 
-<VBox xmlns="http://javafx.com/javafx/11.0.1"
+<VBox xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.example.gestion.controllers.LoginController"
-      spacing="15"
-      alignment="CENTER"
-      style="-fx-padding: 30; -fx-background-color: #f8f9fa;">
+      spacing="12" alignment="CENTER" prefWidth="380"
+      style="-fx-padding: 35 40 30 40;">
 
-    <Label text="Connexion"
-           style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #47b14f;" />
+    <Label text="Gestion Budgétaire" styleClass="title"/>
+    <Label text="Connectez-vous pour gérer vos comptes et budgets" styleClass="subtitle"/>
 
-    <TextField fx:id="usernameField" promptText="Nom d'utilisateur" prefWidth="250"/>
-    <PasswordField fx:id="passwordField" promptText="Mot de passe" prefWidth="250"/>
+    <VBox spacing="6" style="-fx-padding: 14 0 0 0;">
+        <Label text="Nom d'utilisateur" styleClass="field-label"/>
+        <TextField fx:id="usernameField" promptText="Nom d'utilisateur"/>
+    </VBox>
+    <VBox spacing="6">
+        <Label text="Mot de passe" styleClass="field-label"/>
+        <PasswordField fx:id="passwordField" promptText="Mot de passe"/>
+    </VBox>
 
-    <HBox spacing="10">
-        <Button text="Se connecter" fx:id="loginButton"
-                style="-fx-background-color: #47b14f; -fx-text-fill: white; -fx-padding: 10 20;"/>
-        <Button text="Annuler" fx:id="cancelButton"
-                style="-fx-background-color: #6c757d; -fx-text-fill: white; -fx-padding: 10 20;"/>
+    <Label fx:id="errorLabel" styleClass="error-label" wrapText="true"/>
+
+    <HBox spacing="10" alignment="CENTER">
+        <Button fx:id="loginButton" text="Se connecter" defaultButton="true"
+                styleClass="btn-primary" prefWidth="140"/>
+        <Button fx:id="cancelButton" text="Quitter" cancelButton="true"
+                styleClass="btn-secondary" prefWidth="140"/>
     </HBox>
 
-    <Label fx:id="errorLabel" textFill="red" style="-fx-font-size: 12px;"/>
-
+    <Separator style="-fx-padding: 8 0 0 0;"/>
+    <HBox spacing="6" alignment="CENTER">
+        <Label text="Pas encore de compte ?" styleClass="subtitle"/>
+        <Hyperlink fx:id="registerLink" text="Créer un compte"/>
+    </HBox>
 </VBox>

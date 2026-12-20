@@ -1,0 +1,169 @@
+/* Shared look for every window of the application */
+
+.root {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #f4f6f8;
+    -primary: #47b14f;
+    -primary-dark: #3a9341;
+    -danger: #d9534f;
+    -muted: #6c757d;
+}
+
+/* ---------- typography ---------- */
+.title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #47b14f;
+}
+.subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #6c757d;
+}
+.section-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #47b14f;
+}
+.field-label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+}
+.hint {
+    -fx-font-size: 11px;
+    -fx-text-fill: #888888;
+}
+.error-label {
+    -fx-text-fill: #d9534f;
+}
+
+/* ---------- layout blocks ---------- */
+.header {
+    -fx-padding: 18 20 10 20;
+    -fx-spacing: 4;
+}
+.footer {
+    -fx-padding: 14 20 18 20;
+    -fx-spacing: 10;
+    -fx-alignment: center-right;
+}
+.toolbar {
+    -fx-padding: 0 20 10 20;
+    -fx-spacing: 10;
+    -fx-alignment: center-left;
+}
+.form {
+    -fx-padding: 10 20 10 20;
+    -fx-spacing: 14;
+}
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #e3e6ea;
+    -fx-border-radius: 8;
+    -fx-padding: 14;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 6, 0, 0, 2);
+}
+.kpi-title {
+    -fx-text-fill: #6c757d;
+    -fx-font-size: 12px;
+}
+.kpi-value {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #222222;
+}
+.positive { -fx-text-fill: #2e7d32; }
+.negative { -fx-text-fill: #c62828; }
+
+/* ---------- inputs ---------- */
+.text-field, .password-field, .combo-box, .date-picker, .text-area {
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+}
+.scroll-pane, .scroll-pane > .viewport {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+
+/* ---------- buttons ---------- */
+.button {
+    -fx-background-radius: 5;
+    -fx-padding: 7 16;
+    -fx-cursor: hand;
+}
+.btn-primary {
+    -fx-background-color: #47b14f;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+.btn-primary:hover { -fx-background-color: #3a9341; }
+.btn-secondary {
+    -fx-background-color: #6c757d;
+    -fx-text-fill: white;
+}
+.btn-secondary:hover { -fx-background-color: #5a6268; }
+.btn-danger {
+    -fx-background-color: #d9534f;
+    -fx-text-fill: white;
+}
+.btn-danger:hover { -fx-background-color: #c9302c; }
+.btn-light {
+    -fx-background-color: white;
+    -fx-border-color: #cfd4da;
+    -fx-border-radius: 5;
+    -fx-text-fill: #333333;
+}
+.btn-light:hover { -fx-background-color: #eef1f4; }
+.nav-button {
+    -fx-background-color: white;
+    -fx-border-color: #47b14f;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-text-fill: #47b14f;
+    -fx-font-weight: bold;
+    -fx-padding: 9 16;
+}
+.nav-button:hover {
+    -fx-background-color: #47b14f;
+    -fx-text-fill: white;
+}
+
+/* ---------- tables ---------- */
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #e3e6ea;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+}
+.table-view .column-header {
+    -fx-background-color: #f0f2f4;
+}
+.table-view .column-header .label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #444444;
+}
+.table-row-cell:selected {
+    -fx-background-color: #d7efd9;
+}
+.table-row-cell:selected .text {
+    -fx-fill: #222222;
+}
+.row-inactive .text {
+    -fx-fill: #9aa0a6;
+}
+
+.progress-bar > .bar {
+    -fx-background-color: #47b14f;
+    -fx-background-insets: 0;
+    -fx-background-radius: 3;
+}
+.progress-bar.warning > .bar { -fx-background-color: #f0ad4e; }
+.progress-bar.over > .bar { -fx-background-color: #d9534f; }
+
+/* ---------- charts ---------- */
+.default-color0.chart-bar { -fx-bar-fill: #47b14f; }
+.default-color1.chart-bar { -fx-bar-fill: #e57373; }
+.bar-legend-symbol.default-color0 { -fx-background-color: #47b14f; }
+.bar-legend-symbol.default-color1 { -fx-background-color: #e57373; }
+.chart-plot-background { -fx-background-color: transparent; }

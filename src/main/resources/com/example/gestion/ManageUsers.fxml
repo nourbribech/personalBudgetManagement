@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.gestion.controllers.ManageUsersController"
+            prefWidth="640" prefHeight="480">
+    <top>
+        <VBox styleClass="header">
+            <Label text="Gestion des utilisateurs" styleClass="title"/>
+            <Label text="Créez des utilisateurs, changez leur rôle ou réinitialisez leur mot de passe"
+                   styleClass="subtitle"/>
+        </VBox>
+    </top>
+    <center>
+        <TableView fx:id="usersTable">
+            <BorderPane.margin>
+                <Insets left="20" right="20"/>
+            </BorderPane.margin>
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+            </columnResizePolicy>
+            <columns>
+                <TableColumn fx:id="idCol" text="ID" maxWidth="70"/>
+                <TableColumn fx:id="usernameCol" text="Nom d'utilisateur"/>
+                <TableColumn fx:id="roleCol" text="Rôle"/>
+                <TableColumn fx:id="createdCol" text="Créé le"/>
+            </columns>
+        </TableView>
+    </center>
+    <bottom>
+        <HBox styleClass="footer">
+            <Button text="Ajouter" styleClass="btn-primary" onAction="#handleAdd"/>
+            <Button text="Changer le rôle" styleClass="btn-light" onAction="#handleToggleRole"/>
+            <Button text="Réinitialiser le mot de passe" styleClass="btn-light" onAction="#handleResetPassword"/>
+            <Button text="Supprimer" styleClass="btn-danger" onAction="#handleDelete"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Fermer" styleClass="btn-secondary" cancelButton="true" onAction="#handleClose"/>
+        </HBox>
+    </bottom>
+</BorderPane>

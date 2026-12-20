@@ -127,7 +127,7 @@
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.8</version>
                 <configuration>
-                    <mainClass>com.example.gestion.AddTransaction</mainClass> <!-- Fixed format -->
+                    <mainClass>com.example.gestion/com.example.gestion.Launcher</mainClass>
                 </configuration>
             </plugin>
         </plugins>

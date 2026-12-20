@@ -1,47 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
 <?import javafx.geometry.Insets?>
 
-<BorderPane xmlns="http://javafx.com/javafx/11.0.1"
+<BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.example.gestion.controllers.ViewBudgetsController"
-            style="-fx-background-color: #f8f9fa;">
+            prefWidth="1060" prefHeight="560">
 
     <top>
-        <VBox spacing="10" style="-fx-padding: 20;">
-            <Label text="Mes Budgets"
-                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #47b14f;" />
-            <Label text="Visualisez et gérez vos budgets"
-                   style="-fx-text-fill: #666; -fx-font-size: 14px;" />
+        <VBox>
+            <VBox styleClass="header">
+                <Label text="Mes budgets" styleClass="title"/>
+                <Label text="Limite de dépenses = revenu prévu − objectif d'épargne. Les dépenses des comptes suivis sur la période sont comptabilisées automatiquement."
+                       styleClass="subtitle" wrapText="true"/>
+            </VBox>
+            <HBox styleClass="toolbar">
+                <CheckBox fx:id="showArchivedCheck" text="Afficher les budgets archivés"/>
+            </HBox>
         </VBox>
     </top>
 
     <center>
-        <TableView fx:id="budgetsTable" style="-fx-background-color: white; -fx-border-color: #ddd;">
+        <TableView fx:id="budgetsTable">
+            <BorderPane.margin>
+                <Insets left="20" right="20"/>
+            </BorderPane.margin>
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+            </columnResizePolicy>
             <columns>
-                <TableColumn fx:id="budgetNameCol" text="Nom du budget" prefWidth="150"/>
-                <TableColumn fx:id="totalIncomeCol" text="Revenu total" prefWidth="100"/>
-                <TableColumn fx:id="savingsTargetCol" text="Épargne cible" prefWidth="100"/>
-                <TableColumn fx:id="periodCol" text="Période" prefWidth="100"/>
-                <TableColumn fx:id="statusCol" text="Statut" prefWidth="100"/>
-                <TableColumn fx:id="startDateCol" text="Début" prefWidth="100"/>
-                <TableColumn fx:id="endDateCol" text="Fin" prefWidth="100"/>
+                <TableColumn fx:id="budgetNameCol" text="Budget" prefWidth="160"/>
+                <TableColumn fx:id="periodCol" text="Période" prefWidth="90"/>
+                <TableColumn fx:id="startDateCol" text="Du" prefWidth="85"/>
+                <TableColumn fx:id="endDateCol" text="Au" prefWidth="85"/>
+                <TableColumn fx:id="limitCol" text="Limite" prefWidth="100"/>
+                <TableColumn fx:id="spentCol" text="Dépensé" prefWidth="100"/>
+                <TableColumn fx:id="remainingCol" text="Restant" prefWidth="100"/>
+                <TableColumn fx:id="progressCol" text="Consommation" prefWidth="150"/>
+                <TableColumn fx:id="statusCol" text="Statut" prefWidth="80"/>
             </columns>
         </TableView>
     </center>
 
     <bottom>
-        <HBox spacing="15" style="-fx-padding: 20; -fx-alignment: center-right;">
-            <Button text="Fermer"
-                    onAction="#handleClose"
-                    style="-fx-background-color: #6c757d; -fx-text-fill: white; -fx-background-radius: 5; -fx-padding: 10 20;" />
-            <Button text="Ajouter un budget"
-                    onAction="#handleAddBudget"
-                    style="-fx-background-color: #47b14f; -fx-text-fill: white; -fx-background-radius: 5; -fx-padding: 10 20; -fx-font-weight: bold;" />
+        <HBox styleClass="footer">
+            <Button text="Ajouter un budget" styleClass="btn-primary" onAction="#handleAddBudget"/>
+            <Button fx:id="archiveButton" text="Archiver" styleClass="btn-light" onAction="#handleArchive"/>
+            <Button text="Supprimer" styleClass="btn-danger" onAction="#handleDelete"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Fermer" styleClass="btn-secondary" cancelButton="true" onAction="#handleClose"/>
         </HBox>
     </bottom>
-
 </BorderPane>

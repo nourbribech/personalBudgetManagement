@@ -1,102 +1,118 @@
 package com.example.gestion.controllers;
 
+import com.example.gestion.User.User;
+import com.example.gestion.User.UserRole;
 import com.example.gestion.service.UserService;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
+import javafx.geometry.Insets;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonBar;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.Dialog;
+import javafx.scene.control.Hyperlink;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
-import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import java.io.IOException;
-import java.net.URL;
+
 public class LoginController {
 
-    @FXML
-    private TextField usernameField;
-
-    @FXML
-    private PasswordField passwordField;
-
-    @FXML
-    private Button loginButton;
-
-    @FXML
-    private Button cancelButton;
-
-    @FXML
-    private Label errorLabel;
+    @FXML private TextField usernameField;
+    @FXML private PasswordField passwordField;
+    @FXML private Button loginButton;
+    @FXML private Button cancelButton;
+    @FXML private Hyperlink registerLink;
+    @FXML private Label errorLabel;
 
     @FXML
     public void initialize() {
         errorLabel.setText("");
-
         loginButton.setOnAction(e -> handleLogin());
-        cancelButton.setOnAction(e -> handleCancel());
-    }
-
-    private void openDashboard() {
-        try {
-            // Method 1: Use the same approach as in Login.java
-            FXMLLoader loader = new FXMLLoader(LoginController.class.getResource("/com/example/gestion/Dashboard.fxml"));
-
-            // Method 2: Alternative approach with absolute path
-            // FXMLLoader loader = new FXMLLoader(getClass().getClassLoader().getResource("com/example/gestion/Dashboard.fxml"));
-
-            // Debug: Print the resource URL
-            System.out.println("Resource URL: " + LoginController.class.getResource("/com/example/gestion/Dashboard.fxml"));
-
-            Scene scene = new Scene(loader.load());
-            Stage stage = new Stage();
-            stage.setScene(scene);
-            stage.setTitle("Personal Budget Manager");
-            stage.show();
-
-            // Close the login window
-            Stage loginStage = (Stage) loginButton.getScene().getWindow();
-            loginStage.close();
-        } catch (Exception e) {
-            URL url = LoginController.class.getResource("/com/example/gestion/Dashboard.fxml");
-            System.out.println(url); // should print a valid URL, not null
-
-            e.printStackTrace();
-            errorLabel.setText("Failed to load dashboard");
-
-            // Show detailed error
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Error");
-            alert.setHeaderText("Cannot load dashboard");
-            alert.setContentText("Dashboard.fxml not found or cannot be loaded.\n" +
-                    "Please check if the file exists in:\n" +
-                    "src/main/resources/com/example/gestion/\n\n" +
-                    "Error: " + e.getMessage());
-            alert.show();
-        }
+        cancelButton.setOnAction(e -> UiUtils.close(cancelButton));
+        registerLink.setOnAction(e -> handleRegister());
+        usernameField.textProperty().addListener((o, a, b) -> errorLabel.setText(""));
+        passwordField.textProperty().addListener((o, a, b) -> errorLabel.setText(""));
     }
 
     private void handleLogin() {
         String username = usernameField.getText().trim();
-        String password = passwordField.getText().trim();
+        String password = passwordField.getText();
 
         if (username.isEmpty() || password.isEmpty()) {
-            errorLabel.setText("Veuillez remplir tous les champs !");
+            errorLabel.setText("Veuillez remplir tous les champs.");
             return;
         }
 
-        boolean valid = UserService.validateLogin(username, password);
-        if (valid) {
-            errorLabel.setText("Connexion réussie !");
-            System.out.println("Connexion réussie : " + username);
-            openDashboard();
-        } else {
-            errorLabel.setText("Nom d'utilisateur ou mot de passe incorrect !");
+        User user = UserService.login(username, password);
+        if (user == null) {
+            errorLabel.setText("Nom d'utilisateur ou mot de passe incorrect.");
+            passwordField.clear();
+            passwordField.requestFocus();
+            return;
+        }
+        openDashboard(user);
+    }
+
+    private void openDashboard(User user) {
+        DashboardController controller = UiUtils.openWindow("Dashboard.fxml",
+                "Gestion Budgétaire — " + user.getUsername(), null,
+                (DashboardController c) -> c.setUser(user));
+        if (controller != null) {
+            ((Stage) loginButton.getScene().getWindow()).close();
         }
     }
 
-    private void handleCancel() {
-        Stage stage = (Stage) cancelButton.getScene().getWindow();
-        stage.close();
+    /** Sign-up dialog: creates a standard user and pre-fills the login form. */
+    private void handleRegister() {
+        Dialog<ButtonType> dialog = new Dialog<>();
+        dialog.setTitle("Créer un compte");
+        dialog.setHeaderText("Nouvel utilisateur");
+        dialog.initOwner(loginButton.getScene().getWindow());
+        UiUtils.styleDialog(dialog);
+
+        ButtonType create = new ButtonType("Créer", ButtonBar.ButtonData.OK_DONE);
+        dialog.getDialogPane().getButtonTypes().addAll(create, ButtonType.CANCEL);
+
+        TextField username = new TextField();
+        username.setPromptText("3 à 30 caractères");
+        PasswordField password = new PasswordField();
+        password.setPromptText("Au moins " + UserService.MIN_PASSWORD_LENGTH + " caractères");
+        PasswordField confirm = new PasswordField();
+        Label error = new Label();
+        error.getStyleClass().add("error-label");
+
+        GridPane grid = new GridPane();
+        grid.setHgap(10);
+        grid.setVgap(10);
+        grid.setPadding(new Insets(10, 10, 0, 10));
+        grid.addRow(0, new Label("Nom d'utilisateur"), username);
+        grid.addRow(1, new Label("Mot de passe"), password);
+        grid.addRow(2, new Label("Confirmation"), confirm);
+        grid.add(error, 0, 3, 2, 1);
+        dialog.getDialogPane().setContent(grid);
+
+        // Validate before closing the dialog
+        Button createButton = (Button) dialog.getDialogPane().lookupButton(create);
+        createButton.addEventFilter(javafx.event.ActionEvent.ACTION, event -> {
+            if (!password.getText().equals(confirm.getText())) {
+                error.setText("Les mots de passe ne correspondent pas.");
+                event.consume();
+                return;
+            }
+            try {
+                UserService.register(username.getText(), password.getText(), UserRole.USER);
+            } catch (IllegalArgumentException ex) {
+                error.setText(ex.getMessage());
+                event.consume();
+            }
+        });
+
+        dialog.showAndWait().filter(b -> b == create).ifPresent(b -> {
+            usernameField.setText(username.getText().trim());
+            passwordField.clear();
+            passwordField.requestFocus();
+            UiUtils.info("Compte créé avec succès. Vous pouvez maintenant vous connecter.");
+        });
     }
 }
