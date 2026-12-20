@@ -83,7 +83,6 @@
 }
 .scroll-pane, .scroll-pane > .viewport {
     -fx-background-color: transparent;
-    -fx-background: transparent;
 }
 
 /* ---------- buttons ---------- */

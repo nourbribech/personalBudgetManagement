@@ -177,8 +177,14 @@ public final class UserService {
                 rs.getString("username"),
                 rs.getString("password"),
                 UserRole.fromString(rs.getString("role")),
-                Database.parseDateTime(rs.getString("created_at"))
+                utcToLocal(Database.parseDateTime(rs.getString("created_at")))
         );
+    }
+
+    /** SQLite's CURRENT_TIMESTAMP is in UTC. */
+    private static java.time.LocalDateTime utcToLocal(java.time.LocalDateTime utc) {
+        if (utc == null) return null;
+        return utc.atZone(java.time.ZoneOffset.UTC).withZoneSameInstant(java.time.ZoneId.systemDefault()).toLocalDateTime();
     }
 
     private static boolean isBlank(String s) {

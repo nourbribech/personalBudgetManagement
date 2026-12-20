@@ -6,7 +6,7 @@
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.example.gestion.controllers.ManageUsersController"
-            prefWidth="640" prefHeight="480">
+            prefWidth="860" prefHeight="480">
     <top>
         <VBox styleClass="header">
             <Label text="Gestion des utilisateurs" styleClass="title"/>

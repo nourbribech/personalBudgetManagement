@@ -4,6 +4,30 @@ A desktop application for managing personal finances: bank accounts, transaction
 
 The user interface is in French.
 
+![Dashboard](docs/screenshots/dashboard.png)
+
+---
+
+## Screenshots
+
+> Captured from the application with demo data.
+
+| Login | Accounts |
+|:---:|:---:|
+| ![Login](docs/screenshots/login.png) | ![Accounts](docs/screenshots/accounts.png) |
+
+| Transactions | New transaction |
+|:---:|:---:|
+| ![Transactions](docs/screenshots/transactions.png) | ![New transaction](docs/screenshots/add-transaction.png) |
+
+| Budgets | User management (admin) |
+|:---:|:---:|
+| ![Budgets](docs/screenshots/budgets.png) | ![User management](docs/screenshots/users.png) |
+
+| Reports: expenses by category | Reports: monthly trend |
+|:---:|:---:|
+| ![Reports by category](docs/screenshots/reports-categories.png) | ![Monthly report](docs/screenshots/reports-monthly.png) |
+
 ---
 
 ## Features

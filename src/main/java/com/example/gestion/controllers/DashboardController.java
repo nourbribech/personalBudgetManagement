@@ -109,6 +109,12 @@ public class DashboardController {
         });
 
         budgetAlertsList.setCellFactory(list -> new ListCell<>() {
+            {
+                // wrap long lines inside the list width instead of scrolling horizontally
+                setWrapText(true);
+                setPrefWidth(0);
+            }
+
             @Override
             protected void updateItem(BudgetLine line, boolean empty) {
                 super.updateItem(line, empty);
